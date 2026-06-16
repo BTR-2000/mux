@@ -29,7 +29,11 @@ func showAllPosts(w http.ResponseWriter, r *http.Request) {
 	defer mu.RUnlock()
 
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(posts)
+	slice := make([]Post, 0, len(posts))
+	for _, post := range posts {
+		slice = append(slice, post)
+	}
+	json.NewEncoder(w).Encode(slice)
 }
 
 func showPostByIDHandler(w http.ResponseWriter, r *http.Request) {
